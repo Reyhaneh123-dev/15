@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحه اول</title>
+<style>
+  body {
+    font-family: Tahoma, sans-serif;
+    background: #d0f0c0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+  }
+  #labTitle {
+    font-size: 2.5rem;
+    font-weight: bold;
+    transition: all 1s ease;
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  #labTitle.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+  #symbols {
+    margin-top: 20px;
+    font-size: 2rem;
+    animation: float 2s infinite alternate ease-in-out;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+  }
+</style>
+</head>
+<body>
+  <h1 id="labTitle">آزمایشگاه مجموعه‌ها</h1>
+  <div id="symbols">+ - × ÷</div>
+
+<script>
+  const labTitle = document.getElementById('labTitle');
+
+  // ورود اولیه با انیمیشن 3 ثانیه
+  setTimeout(() => labTitle.classList.add('show'), 50);
+
+  // بعد از 3 ثانیه تغییر متن با انیمیشن
+  setTimeout(()=>{
+      labTitle.style.opacity = 0;
+      labTitle.style.transform = "scale(0.8)";
+      setTimeout(()=>{
+          labTitle.innerText = "ریحانه خزایی 9/4";
+          labTitle.style.opacity = 1;
+          labTitle.style.transform = "scale(1)";
+      }, 1000);
+  }, 3000);
+
+  // بعد از 5 ثانیه (3+2) به صفحه بعد برو
+  setTimeout(()=>{
+      window.location.href = "page2.html";
+  }, 5000);
+</script>
+</body>
+</html>
